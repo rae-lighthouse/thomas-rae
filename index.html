@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thomas + Rae — Savory Protein Broth</title>
+  <meta name="description" content="A savory high-protein broth powder by Thomas + Rae. 25g of protein in something warm, real, and worth drinking. Join the waitlist.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+
+    :root {
+      --primary:       #C4A882;
+      --bg:            #F5F0E8;
+      --bg-alt:        #EDE7D6;
+      --bg-dark:       #E8E0CE;
+      --border:        #D8CEBC;
+      --text:          #2A2018;
+      --muted:         #7A6A58;
+      --faint:         #A8987E;
+      --green:         #4A6741;
+      --burgundy:      #6B2737;
+      --gold:          #B8962E;
+      --serif:         'Playfair Display', Georgia, serif;
+      --sans:          'Lato', 'Helvetica Neue', Arial, sans-serif;
+      --max:           1100px;
+    }
+
+    /* ============================================================
+       BASE
+    ============================================================ */
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 400;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    /* ============================================================
+       LAYOUT HELPERS
+    ============================================================ */
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+    .section-label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.75rem;
+    }
+
+    /* ============================================================
+       IMAGE PLACEHOLDER
+    ============================================================ */
+
+    .img-ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #EBE4D4;
+      border: 1px solid var(--border);
+      color: var(--faint);
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 1.25rem;
+      width: 100%;
+    }
+
+    /* ============================================================
+       BUTTON
+    ============================================================ */
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1.05rem 2.75rem;
+      border: 1px solid var(--primary);
+      border-radius: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      -webkit-appearance: none;
+    }
+
+    .btn:hover {
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .nav-sub {
+      font-family: var(--sans);
+      font-size: 0.58rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--faint);
+      line-height: 1;
+    }
+
+    .nav-link {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--muted);
+      border-color: var(--muted);
+    }
+
+    /* ============================================================
+       SECTION 1 — HERO
+    ============================================================ */
+
+    .hero {
+      text-align: center;
+      padding: 0;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 560px;
+      height: 680px;
+      margin: 0 auto 5rem;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      font-weight: 300;
+      color: var(--text);
+      max-width: 820px;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.85;
+      margin-bottom: 2.75rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .microcopy {
+      font-size: 0.8rem;
+      color: var(--faint);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+    }
+
+    /* ============================================================
+       SECTION 2 — VALUE PROPOSITIONS
+    ============================================================ */
+
+    .values {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .values .wrap {
+      max-width: var(--max);
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3rem;
+    }
+
+    .value-col h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .value-col p {
+      font-size: 0.91rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       SECTION 3 — HOW IT WORKS
+    ============================================================ */
+
+    .how {
+      background-color: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .how h2 {
+      font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 4rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-weight: 300;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+      display: block;
+    }
+
+    .step h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .step p {
+      font-size: 0.91rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       SECTION 4 — FOUNDER NOTE
+    ============================================================ */
+
+    .founder {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .founder-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: center;
+    }
+
+    .founder-text .section-label {
+      margin-bottom: 2rem;
+    }
+
+    .founder-text blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 2.5rem;
+      border-left: 2px solid var(--primary);
+      padding-left: 2rem;
+    }
+
+    .founder-text p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.25rem;
+    }
+
+    .founder-sig {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--faint);
+      margin-top: 2rem;
+      display: block;
+    }
+
+    .founder-image-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--faint);
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       SECTION 5 — FLAVOR SHOWCASE
+    ============================================================ */
+
+    .flavors {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .flavor-card {
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      padding: 2.25rem;
+      background: var(--bg);
+    }
+
+    .flavor-card--green      { border-left-color: var(--green); }
+    .flavor-card--burgundy   { border-left-color: var(--burgundy); }
+    .flavor-card--gold       { border-left-color: var(--gold); }
+
+    .flavor-tag {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.6rem;
+    }
+
+    .flavor-card h3 {
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    .flavor-image {
+      height: 190px;
+      margin: 1.5rem 0;
+    }
+
+    .flavor-card > p {
+      font-size: 0.91rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .flavor-reach-label {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--faint);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .flavor-reach-text {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       SECTION 6 — TESTIMONIALS
+    ============================================================ */
+
+    .testimonials {
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .testimonials h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 3.25rem;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .testimonial-card {
+      padding-top: 1.75rem;
+      border-top: 2px solid var(--primary);
+    }
+
+    .testimonial-text {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .testimonial-attr {
+      font-size: 0.78rem;
+      color: var(--faint);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      padding-top: 2.75rem;
+    }
+
+    .trust-item {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.35rem 1.75rem;
+    }
+
+    .trust-item + .trust-item {
+      border-left: 1px solid var(--border);
+    }
+
+    /* ============================================================
+       SECTION 7 — FINAL CTA
+    ============================================================ */
+
+    .final-cta {
+      background-color: var(--bg-dark);
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .final-cta h2 {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .final-cta-body {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 2.75rem;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    .email-form {
+      display: flex;
+      justify-content: center;
+      max-width: 480px;
+      margin: 0 auto 1.1rem;
+    }
+
+    .email-input {
+      flex: 1;
+      padding: 0.95rem 1.25rem;
+      border: 1px solid var(--primary);
+      border-right: none;
+      border-radius: 0;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 300;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .email-input::placeholder {
+      color: var(--faint);
+    }
+
+    .email-input:focus {
+      border-color: var(--text);
+    }
+
+    .email-input:focus + .email-submit {
+      border-color: var(--text);
+    }
+
+    .email-submit {
+      background: var(--text);
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.95rem 1.75rem;
+      border: 1px solid var(--text);
+      border-radius: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .email-submit:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--faint);
+      font-weight: 300;
+    }
+
+    .form-success {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      padding: 1.5rem 0;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+
+    footer {
+      text-align: center;
+      padding: 2.75rem 2rem;
+    }
+
+    .footer-text {
+      font-size: 0.8rem;
+      color: var(--faint);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-link {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--faint);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* ============================================================
+       RESPONSIVE — TABLET  ≤ 900px
+    ============================================================ */
+
+    @media (max-width: 900px) {
+      section {
+        padding: 5rem 0;
+      }
+
+
+      .value-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .flavor-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .founder-inner {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+
+      .founder-image-wrap {
+        aspect-ratio: 4 / 3;
+        order: -1;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-row {
+        gap: 0.5rem;
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE  ≤ 600px
+    ============================================================ */
+
+    @media (max-width: 600px) {
+      section {
+        padding: 4rem 0;
+      }
+
+
+      nav {
+        padding: 1.1rem 1.25rem;
+      }
+
+      .hero-image {
+        height: 360px;
+        max-width: 100%;
+      }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .flavor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .email-form {
+        flex-direction: column;
+      }
+
+      .email-input {
+        border-right: 1px solid var(--primary);
+        border-bottom: none;
+        width: 100%;
+      }
+
+      .email-submit {
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .trust-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+
+      .trust-item + .trust-item {
+        border-left: none;
+      }
+
+      .trust-item {
+        padding: 0;
+      }
+
+      .flavor-image {
+        height: 150px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <header class="site-header">
+    <nav>
+      <a href="#" class="nav-logo-wrap">
+        <span class="nav-logo">Thomas + Rae</span>
+        <span class="nav-sub">Savory Protein Broth</span>
+      </a>
+      <a href="#waitlist" class="nav-link">Join the Waitlist</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-inner">
+
+<span class="hero-eyebrow">Savory Protein Broth by Thomas + Rae</span>
+
+      <h1>Built on good bones.</h1>
+
+      <p class="hero-sub">A savory high-protein broth powder that dissolves into a warm drink in seconds. No sweetness. No chalky finish. Just 25g of protein that actually tastes like food.</p>
+
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn">Join the Waitlist</a>
+        <span class="microcopy">Be first to try it when we launch. No commitment.</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 2 — VALUE PROPOSITIONS
+  ============================================================ -->
+  <section class="values">
+    <div class="wrap">
+      <span class="section-label">Why</span>
+      <div class="value-grid">
+
+        <div class="value-col">
+          <h3>More protein than bone broth. More flavor than a shake.</h3>
+          <p>Bone broth averages 6&ndash;10g of protein per cup. Our broth delivers 25g in the same format, same warmth, same ritual.</p>
+        </div>
+
+        <div class="value-col">
+          <h3>Savory. Warm. Actual food.</h3>
+          <p>If you've abandoned three different protein powders because you couldn't face another sweet drink, this was made for you.</p>
+        </div>
+
+        <div class="value-col">
+          <h3>Fits into your life without rearranging it.</h3>
+          <p>One sachet. Hot water. Sixty seconds. Use it as a morning ritual, an afternoon reset, or post-training recovery option that doesn't require a blender.</p>
+        </div>
+
+        <div class="value-col">
+          <h3>No dairy. No sugar.</h3>
+          <p>Real ingredients you'd recognize in a kitchen, not a lab.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 3 — HOW IT WORKS
+  ============================================================ -->
+  <section class="how">
+    <div class="wrap">
+      <h2>As simple as it looks.</h2>
+      <div class="steps">
+
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Tear open a sachet</h3>
+          <p>Keep them in your bag, your desk, your kitchen drawer. Each one is a single serving, no measuring required.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Pour into hot water</h3>
+          <p>A mug of hot water is all you need. Stir for 30 seconds.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Drink it.</h3>
+          <p>25g of protein in something warm you'll actually want to drink again tomorrow.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 4 — FOUNDER NOTE
+  ============================================================ -->
+  <section class="founder">
+    <div class="wrap">
+      <div class="founder-inner">
+
+        <div class="founder-text">
+          <span class="section-label">A note from the founder</span>
+          <blockquote>I've tried a lot of protein powders and I'm always looking for the one that doesn't have sugar or a weird flavor.</blockquote>
+          <p>I lift weights and I want to start strong as I get older, so I take my protein seriously. For years I tried to make sweet protein shakes work because that was the only option. When it's 3pm and I'm hungry but it's not time for dinner, I would reach for chocolate but that was undermining my health goals.</p>
+          <p>What I really wanted something savory, warm, and real. Something I'd reach for without having to talk myself into it. I looked for it and it didn't exist, so I made it.</p>
+          <p>Good bones is what you say about a house worth keeping. A person built to last. That's what this is about. Not the next 90 days, but the next 30 years.</p>
+          <span class="founder-sig">&mdash; Rae, Founder, Thomas + Rae</span>
+        </div>
+
+        <div class="founder-image-wrap">
+          <img src="headshot.png" alt="Rae, Founder of Thomas + Rae" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 5 — FLAVOR SHOWCASE
+  ============================================================ -->
+  <section class="flavors">
+    <div class="wrap">
+      <span class="section-label">Launch Flavors</span>
+      <div class="flavor-grid">
+
+        <!-- Miso Mushroom -->
+        <div class="flavor-card flavor-card--green">
+          <h3>Miso Mushroom</h3>
+          <p>Umami-forward and grounding. This is the one you reach for when you want something that tastes like it took effort to make, even though it didn't. Earthy, deep, a little complex.</p>
+          <span class="flavor-reach-label">Reach for it</span>
+          <span class="flavor-reach-text">Mid-morning. Rainy days. When you want something that feels intentional.</span>
+        </div>
+
+        <!-- Classic Beef Broth -->
+        <div class="flavor-card flavor-card--burgundy">
+          <h3>Classic Beef Broth</h3>
+          <p>Clean, familiar, and satisfying. The flavor you'd make from scratch if you had four hours. You don't need four hours.</p>
+          <span class="flavor-reach-label">Reach for it</span>
+          <span class="flavor-reach-text">Post-training. Late afternoon. Anytime you want something that just does its job.</span>
+        </div>
+
+        <!-- Chicken & Herb -->
+        <div class="flavor-card flavor-card--gold">
+          <h3>Chicken &amp; Herb</h3>
+          <p>Light but not thin. Herb-forward and clean on the finish. The kind of flavor that feels restorative rather than indulgent.</p>
+          <span class="flavor-reach-label">Reach for it</span>
+          <span class="flavor-reach-text">When you want something light but satisfying. The one that feels like being taken care of.</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 7 — FINAL CTA / WAITLIST FORM
+  ============================================================ -->
+  <section class="final-cta" id="waitlist">
+    <div class="wrap">
+      <h2>You found it early.</h2>
+      <p class="final-cta-body">We're launching in Canada later this year. Join the waitlist for updates before we open to the public.</p>
+
+      <form
+        id="waitlist-form"
+        name="waitlist"
+        method="POST"
+        netlify
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="waitlist">
+        <p style="display:none;"><label>Do not fill this out: <input name="bot-field"></label></p>
+
+        <div class="email-form">
+          <input
+            type="email"
+            name="email"
+            class="email-input"
+            placeholder="Your email address"
+            required
+            aria-label="Email address"
+          >
+          <button type="submit" class="email-submit">I'm In</button>
+        </div>
+      </form>
+
+      <p class="form-note">One confirmation email today. One email when we launch. Nothing in between.</p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <p class="footer-text">THOMAS + RAE &ensp;&middot;&ensp; Canada &ensp;&middot;&ensp; 2026</p>
+    <a href="https://instagram.com/thomasandraeco" class="footer-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </footer>
+
+
+  <!-- ============================================================
+       FORM — VANILLA JS HANDLER
+  ============================================================ -->
+  <script>
+    (function () {
+      var form = document.getElementById('waitlist-form');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var data = new FormData(form);
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data).toString()
+        })
+          .then(function () {
+            var wrap = form.parentNode;
+            var note = wrap.querySelector('.form-note');
+            form.style.display = 'none';
+            if (note) note.style.display = 'none';
+
+            var msg = document.createElement('p');
+            msg.className = 'form-success';
+            msg.textContent = "You're on the list. We'll be in touch when we launch.";
+            wrap.appendChild(msg);
+          })
+          .catch(function () {
+            var btn = form.querySelector('.email-submit');
+            btn.textContent = 'Something went wrong — try again';
+            btn.style.background = 'var(--burgundy)';
+            btn.style.borderColor = 'var(--burgundy)';
+          });
+      });
+    })();
+  </script>
+
+</body>
+</html>
